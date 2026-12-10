@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f1e8" />
+    <meta name="description" content="Play Scrabble live with your friends." />
+    <title>Wordplay — Live Scrabble with friends</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Wordplay home"><span class="brand-mark">W</span><span>word<span class="brand-light">play</span></span></a>
+      <div class="topbar-right"><span class="live-dot"></span><span>FRIEND ROOM</span><span class="top-divider"></span><button class="text-button" id="help-button">How to play</button></div>
+    </header>
+
+    <main>
+      <section id="home-view" class="home-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> WORDS ARE BETTER TOGETHER</p>
+          <h1>Make your move.<br /><em>Make it count.</em></h1>
+          <p class="hero-description">Challenge your friends to find the highest-scoring words. Turns change, the board comes alive.</p>
+          <div class="feature-row"><span><b class="feature-icon">↗</b> 2 - 4 players</span><span><b class="feature-icon">◎</b> Live sync</span></div>
+          <div class="hero-decoration" aria-hidden="true"><div class="ghost-tile ghost-one">K<small>5</small></div><div class="ghost-tile ghost-two">A<small>1</small></div><div class="ghost-tile ghost-three">T<small>1</small></div><span class="decor-line"></span><span class="decor-star">✳</span></div>
+        </div>
+
+        <section class="entry-card" aria-labelledby="entry-title">
+          <div class="card-topline"><span>01 / GET STARTED</span><span class="card-spark">✳</span></div>
+          <h2 id="entry-title">Ready to play?</h2>
+          <p class="card-description">Choose the name your friends will see.</p>
+          <label class="field-label" for="player-name">PLAYER NAME</label>
+          <input id="player-name" class="input" maxlength="20" placeholder="e.g. Alex" autocomplete="nickname" />
+          <button id="create-room" class="button button-primary"><span>Create a room</span><span class="button-arrow">↗</span></button>
+          <div class="or-divider"><span></span> OR <span></span></div>
+          <label class="field-label" for="room-code">ROOM CODE</label>
+          <div class="join-row"><input id="room-code" class="input code-input" maxlength="6" placeholder="ABC123" autocomplete="off" /><button id="join-room" class="button button-outline">Join <span>→</span></button></div>
+          <p id="home-error" class="error-message" role="alert"></p>
+          <div class="card-foot"><span>✦</span> No account needed. Share the code with your friends.</div>
+        </section>
+      </section>
+
+      <section id="room-view" class="room-view hidden" aria-live="polite">
+        <div class="room-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> GAME ROOM</p><h1 id="room-title">Room <span id="room-code-display" class="room-code-display"></span></h1></div><div class="room-heading-actions"><button id="close-room" class="button button-close hidden">Close room</button><button id="leave-room" class="button button-quiet">← Home</button></div></div>
+        <div id="lobby-view" class="lobby-grid">
+          <section class="panel lobby-panel"><div class="panel-heading"><div><p class="eyebrow">BEFORE YOU START</p><h2>Players</h2></div><span id="player-count" class="count-badge">0 / 4</span></div><div id="lobby-players" class="lobby-players"></div><div class="invite-box"><div><span class="field-label">INVITE CODE</span><strong id="invite-code"></strong></div><button id="copy-code" class="button button-outline small-button">Copy code</button></div><button id="start-game" class="button button-primary full-button"><span>Start game</span><span class="button-arrow">↗</span></button><p id="lobby-note" class="muted-note">Waiting for players to join.</p></section>
+          <aside class="panel rules-panel"><p class="eyebrow">QUICK GUIDE</p><h2>Every letter<br />has a value.</h2><div class="rule-step"><span>01</span><p>Place letters in a single row or column.</p></div><div class="rule-step"><span>02</span><p>Connect each new word to the board.</p></div><div class="rule-step"><span>03</span><p>Use bonus squares to score more points.</p></div><div class="dictionary-note"><span>DICTIONARY</span><strong>English · MVP</strong></div></aside>
+        </div>
+
+        <div id="game-view" class="game-layout hidden">
+          <section class="board-column">
+            <div class="game-statusbar"><div id="turn-status" class="turn-status"></div><div class="statusbar-right"><div id="turn-timer" class="turn-timer"><span class="timer-icon">◷</span><span id="timer-value">02:00</span></div><div class="bag-status"><span class="bag-icon">▦</span><span><b id="bag-count">0</b> tiles</span></div></div></div>
+            <div class="board-shell"><div id="board" class="board" role="grid" aria-label="Scrabble board"></div></div>
+            <div class="board-legend"><span><i class="legend-chip tw"></i> Word ×3</span><span><i class="legend-chip dw"></i> Word ×2</span><span><i class="legend-chip tl"></i> Letter ×3</span><span><i class="legend-chip dl"></i> Letter ×2</span></div>
+          </section>
+          <aside class="game-sidebar">
+            <section class="panel turn-panel">
+              <div class="rack-panel"><div class="rack-heading"><div><p class="eyebrow">YOUR RACK</p><h2>Your tiles</h2></div><span id="rack-count" class="rack-count">0 / 7</span></div><div id="rack" class="rack"></div><p class="drag-hint">Drag a tile onto the board, or select it and tap a square.</p><div class="rack-actions"><button id="exchange-button" class="button button-outline">⇄ Exchange tiles</button><button id="pass-button" class="button button-quiet">Pass turn →</button></div></div>
+              <div class="move-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR TURN</p><h2>Play a word</h2></div><span class="move-number">✳</span></div><p class="move-hint">Drag a rack tile onto the board. Reposition staged tiles before playing.</p><div class="move-preview"><span>WORD PREVIEW</span><strong id="preview-word">—</strong><div><span>ESTIMATED SCORE</span><b id="preview-score">0</b></div></div><p id="move-error" class="error-message" role="alert"></p><button id="play-move" class="button button-primary full-button" disabled><span>Play word</span><span class="button-arrow">↗</span></button><button id="cancel-move" class="button button-quiet full-button">Clear selection</button></div>
+            </section>
+            <section class="panel score-panel"><div class="panel-heading"><div><p class="eyebrow">SCOREBOARD</p><h2>Player scores</h2></div><span class="live-label"><i></i> LIVE</span></div><div id="score-players" class="score-players"></div><div class="recent-move"><p class="eyebrow">LAST MOVE</p><p id="last-move">The game has started.</p></div></section>
+            <div id="game-over" class="game-over hidden"><span>✳</span><p class="eyebrow">GAME OVER</p><h2 id="winner-name">Winner</h2><p id="final-scores"></p><button id="new-game" class="button button-primary full-button">Back to home</button></div>
+          </aside>
+        </div>
+      </section>
+      <div id="toast" class="toast" role="status"></div>
+    </main>
+    <footer class="site-footer"><span>WORDPLAY <span class="footer-dot">✳</span> PLAY TOGETHER</span><span>MADE FOR FRIENDS AND WORDS</span></footer>
+
+    <dialog id="help-dialog" class="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><p class="eyebrow">HOW TO PLAY</p><h2>Play your tiles,<br /><em>build your score.</em></h2><ul><li>Your first word must cover the star in the center of the board.</li><li>Every move must form an English word and connect to the board.</li><li>Bonus squares only count the first time a tile is placed on them.</li><li>You can exchange tiles when at least 7 tiles remain in the bag.</li><li>The game ends after two full rounds without a word being played.</li><li>Each turn has a 2-minute timer. The turn is skipped when time runs out.</li></ul><p class="dictionary-note"><span>NOTE</span> The MVP dictionary contains a selection of common English words.</p></dialog>
+  </body>
+</html>
